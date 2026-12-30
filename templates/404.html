@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Page not found | {{ config.title }}{% endblock title %}
+{% block content %}
+    <h1>This page isn't here</h1>
+    <p>The address may have changed. <a href="{{ get_url(path="/") | safe }}">The press kit</a> has the facts, texts, logos and pictures.</p>
+{% endblock content %}

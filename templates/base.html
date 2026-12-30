@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% block head_meta %}
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <meta name="description" content="{% block description %}{% if config.description %}{{ config.description }}{% endif %}{% endblock description %}">
+  {% endblock head_meta %}
+  {% if current_url %}<link rel="canonical" href="{{ current_url | safe }}">
+  <meta property="og:url" content="{{ current_url | safe }}">{% endif %}
+  <meta property="og:site_name" content="{{ config.title }}">
+  {% if config.extra.share_picture %}<meta property="og:image" content="{{ get_url(path=config.extra.share_picture) | safe }}">
+  <meta name="twitter:card" content="summary_large_image">{% endif %}
+  {% if config.generate_feeds %}<link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path="atom.xml") | safe }}">{% endif %}
+  <link rel="stylesheet" href="{{ get_url(path="press-kit.css") | safe }}">
+  <style>:root{--accent:{{ config.extra.accent | default(value="#0b5c6b") }};--accent-dark:{{ config.extra.accent_dark | default(value="#7fd0de") }}}</style>
+  {% block head_extra %}{% endblock head_extra %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="top">
+    <a class="name" href="{{ get_url(path="/") | safe }}">{{ config.title }}</a>
+    <nav aria-label="Main">
+      {% block nav %}<a href="{{ get_url(path="/") | safe }}">Press kit</a>{% endblock nav %}
+      {% block nav_extra %}{% endblock nav_extra %}
+    </nav>
+  </header>
+  <main id="main">
+    {% block content %}{% endblock content %}
+  </main>
+  <footer class="foot">
+    {% block footer %}
+    {% if config.extra.footer %}<p>{{ config.extra.footer }}</p>{% endif %}
+    {% if config.extra.contact and config.extra.contact.mail %}<p><a href="mailto:{{ config.extra.contact.mail }}">{{ config.extra.contact.mail }}</a></p>{% endif %}
+    {% endblock footer %}
+  </footer>
+</body>
+</html>

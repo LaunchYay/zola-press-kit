@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}{{ config.title }}: {% if section.title %}{{ section.title }}{% else %}Press kit{% endif %}{% endblock title %}
+{% block nav %}
+      {% if config.extra.facts %}<a href="#facts">Facts</a>{% endif %}
+      {% if config.extra.texts %}<a href="#texts">Texts</a>{% endif %}
+      {% if config.extra.logos %}<a href="#logos">Logos</a>{% endif %}
+      {% if config.extra.pictures %}<a href="#pictures">Pictures</a>{% endif %}
+      {% if config.extra.contact %}<a href="#contact">Contact</a>{% endif %}
+{% endblock nav %}
+{% block content %}
+    {% block intro %}
+    <section class="intro">
+      <h1>{% if section.title %}{{ section.title }}{% else %}Press kit{% endif %}</h1>
+      {% if section.extra.lead %}<p class="lead">{{ section.extra.lead }}</p>{% endif %}
+      <p class="buttons">
+        {% if config.extra.product_url %}<a class="button" href="{{ config.extra.product_url | safe }}">{{ config.extra.product_label | default(value="Visit the product") }}</a>{% endif %}
+        {% if config.extra.contact and config.extra.contact.mail %}<a class="button quiet" href="mailto:{{ config.extra.contact.mail }}">Write to us</a>{% endif %}
+      </p>
+    </section>
+    {% endblock intro %}
+
+    {% block facts %}
+    {% if config.extra.facts %}
+    <section id="facts">
+      <h2>Facts</h2>
+      <dl class="facts">
+        {% for fact in config.extra.facts %}
+        <div><dt>{{ fact.label }}</dt><dd>{% if fact.url %}<a href="{{ fact.url | safe }}">{{ fact.value }}</a>{% else %}{{ fact.value }}{% endif %}</dd></div>
+        {% endfor %}
+      </dl>
+    </section>
+    {% endif %}
+    {% endblock facts %}
+
+    {% block story %}
+    {% if section.content %}<div class="prose story">{{ section.content | safe }}</div>{% endif %}
+    {% endblock story %}
+
+    {% block texts %}
+    {% if config.extra.texts %}
+    <section id="texts">
+      <h2>Texts to copy</h2>
+      <p class="hint">One click on a text selects all of it.</p>
+      {% for item in config.extra.texts %}
+      <h3>{{ item.title }} <span class="count">{{ item.text | wordcount }} words</span></h3>
+      <p class="copy">{{ item.text }}</p>
+      {% endfor %}
+    </section>
+    {% endif %}
+    {% endblock texts %}
+
+    {% block logos %}
+    {% if config.extra.logos %}
+    <section id="logos">
+      <h2>Logos</h2>
+      <ul class="grid logos">
+        {% for logo in config.extra.logos %}
+        {% set size = get_image_metadata(path=logo.file) %}
+        <li>
+          <div class="stage {{ logo.on | default(value="light") }}"><img src="{{ get_url(path=logo.file) | safe }}" alt="{{ logo.name }}" width="{{ size.width }}" height="{{ size.height }}"></div>
+          <p>{{ logo.name }}</p>
+          <p><a href="{{ get_url(path=logo.file) | safe }}" download aria-label="Download {{ logo.name }}">Download</a> <span class="count">{{ size.format | upper }}{% if size.format != "svg" %}, {{ size.width }} × {{ size.height }}{% endif %}</span></p>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    {% endblock logos %}
+
+    {% block pictures %}
+    {% if config.extra.pictures %}
+    <section id="pictures">
+      <h2>Pictures</h2>
+      <ul class="grid pictures">
+        {% for picture in config.extra.pictures %}
+        {% set size = get_image_metadata(path=picture.file) %}
+        <li>
+          <a class="frame" href="{{ get_url(path=picture.file) | safe }}"><img src="{{ get_url(path=picture.file) | safe }}" alt="{{ picture.alt | default(value="") }}" width="{{ size.width }}" height="{{ size.height }}" loading="lazy"></a>
+          <p>{{ picture.caption }}</p>
+          <p><a href="{{ get_url(path=picture.file) | safe }}" download aria-label="Download the picture: {{ picture.caption }}">Download</a> <span class="count">{{ size.format | upper }}, {{ size.width }} × {{ size.height }}</span></p>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    {% endblock pictures %}
+
+    {% block news %}
+    {% for path in section.subsections %}
+    {% set news = get_section(path=path) %}
+    {% if news.pages %}
+    <section id="{{ news.title | slugify }}">
+      <h2>{{ news.title }}</h2>
+      <ul class="news">
+        {% for page in news.pages %}{% if loop.index <= 3 %}
+        <li><time datetime="{{ page.date }}">{{ page.date | date(format="%-d %B %Y") }}</time><a href="{{ page.permalink | safe }}">{{ page.title }}</a>{% if page.description %}<p>{{ page.description }}</p>{% endif %}</li>
+        {% endif %}{% endfor %}
+      </ul>
+      {% if news.pages | length > 3 %}<p><a href="{{ news.permalink | safe }}">All {{ news.title | lower }}</a></p>{% endif %}
+    </section>
+    {% endif %}
+    {% endfor %}
+    {% endblock news %}
+
+    {% block contact %}
+    {% if config.extra.contact %}
+    <section id="contact">
+      <h2>Contact</h2>
+      {% if config.extra.contact.note %}<p>{{ config.extra.contact.note }}</p>{% endif %}
+      {% if config.extra.contact.mail %}<p class="mail"><a href="mailto:{{ config.extra.contact.mail }}">{{ config.extra.contact.mail }}</a></p>{% endif %}
+    </section>
+    {% endif %}
+    {% endblock contact %}
+{% endblock content %}
