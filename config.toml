@@ -1,0 +1,86 @@
+base_url = "https://launchyay.github.io/zola-press-kit"
+title = "Tidebook"
+description = "Facts, texts, logos and pictures of Tidebook, a booking calendar for small boatyards."
+default_language = "en"
+compile_sass = false
+build_search_index = false
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+
+[extra]
+# The colour of links and buttons, for a light and for a dark screen.
+accent = "#0b5c6b"
+accent_dark = "#7fd0de"
+# The picture that shows when somebody shares a link to this site. A file in static/.
+share_picture = "press/tidebook-week.png"
+# Where the product itself lives. Shown as the first button; leave it out and the button goes.
+product_url = "https://example.com"
+product_label = "Visit Tidebook"
+# A short line at the foot of every page.
+footer = "Tidebook is made up. It is here to show what this theme does."
+
+[extra.contact]
+mail = "press@example.com"
+note = "Questions, an interview, or a picture in another size? We answer within one working day."
+
+# The first thing a writer looks for. A url is optional.
+[[extra.facts]]
+label = "What it is"
+value = "A booking calendar for small boatyards"
+
+[[extra.facts]]
+label = "Who it is for"
+value = "Yards with one crane and up to thirty berths"
+
+[[extra.facts]]
+label = "Runs on"
+value = "Any browser, also on a phone"
+
+[[extra.facts]]
+label = "Made by"
+value = "Two people in a harbour town"
+
+[[extra.facts]]
+label = "Website"
+value = "example.com"
+url = "https://example.com"
+
+# Texts that somebody may copy. The number of words is counted for you.
+[[extra.texts]]
+title = "One line"
+text = "Tidebook is a booking calendar for small boatyards that knows when the water is high enough."
+
+[[extra.texts]]
+title = "Short"
+text = "Tidebook is a booking calendar for small boatyards. Owners pick a time for the crane, and the calendar only offers hours with enough water under the keel. The yard sees the week on one page and moves a boat by dragging it."
+
+[[extra.texts]]
+title = "Longer"
+text = "Tidebook is a booking calendar for small boatyards. Lifting a boat needs three things at the same time: a free crane, somebody to work it, and enough water. Most yards keep the first two in a paper diary and the third in their heads. Tidebook puts them together. Owners pick a time from the hours that really work, the yard sees the whole week on one page, and when the wind changes the plan, a boat is moved by dragging it to another hour. Everybody whose time changed gets a message."
+
+# Logos to download. on = "light" or "dark" is the background the logo is shown on.
+[[extra.logos]]
+file = "press/tidebook-logo-dark-ink.svg"
+name = "Logo for a light background"
+on = "light"
+
+[[extra.logos]]
+file = "press/tidebook-logo-light-ink.svg"
+name = "Logo for a dark background"
+on = "dark"
+
+[[extra.logos]]
+file = "press/tidebook-icon.png"
+name = "Icon"
+on = "light"
+
+# Pictures of the product.
+[[extra.pictures]]
+file = "press/tidebook-week.png"
+caption = "The week on one page. Blue hours have enough water."
+alt = "A calendar of one week with five boats booked for the crane, each in a blue block of hours"
+
+[[extra.pictures]]
+file = "press/tidebook-phone.png"
+caption = "An owner picks a time on a phone."
+alt = "A phone that shows three free hours for tomorrow and a button to book"

@@ -1,0 +1,12 @@
+name = "Press Kit"
+description = "A press page for a product: facts, texts to copy, logos and pictures to download, and news. No JavaScript."
+license = "MIT"
+homepage = "https://github.com/LaunchYay/zola-press-kit"
+tags = ["press kit", "landing page", "product", "launch", "minimal", "dark mode"]
+min_version = "0.19.0"
+
+[extra]
+
+[author]
+name = "LaunchYay"
+homepage = "https://launchyay.com"
