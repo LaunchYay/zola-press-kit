@@ -1,0 +1,31 @@
+name: test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        zola: ["0.19.2", "0.20.0", "0.21.0", "0.22.1", "0.23.6"]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Get Zola
+        run: curl -sSfL https://github.com/getzola/zola/releases/download/v${{ matrix.zola }}/zola-v${{ matrix.zola }}-x86_64-unknown-linux-gnu.tar.gz | tar xz -C /tmp
+      - name: Build the example
+        run: /tmp/zola build -o /tmp/example --force
+      - name: Build an almost empty site with the theme
+        run: |
+          mkdir -p /tmp/mini/themes /tmp/mini/content && cp -r . /tmp/mini/themes/press-kit
+          printf 'base_url = "https://example.com/kit"\ntitle = "Mine"\ntheme = "press-kit"\n' > /tmp/mini/config.toml
+          printf '+++\n+++\n' > /tmp/mini/content/_index.md
+          cd /tmp/mini && /tmp/zola build -o /tmp/mini-out --force
+      - name: Look at what came out
+        run: |
+          grep -q 'Texts to copy' /tmp/example/index.html
+          grep -q '16 words' /tmp/example/index.html
+          test "$(grep -c '<time' /tmp/example/index.html)" = 2
+          grep -q '<h1>Press kit</h1>' /tmp/mini-out/index.html
+          ! grep -q 'id="logos"' /tmp/mini-out/index.html
+          ! grep -rqi '<script' /tmp/example
